@@ -1,0 +1,17 @@
+:root { --primary: #d15a7c; }
+body { font-family: 'Cairo', sans-serif; direction: rtl; }
+
+.product-card { background: white; border-radius: 30px; padding: 20px; transition: 0.3s; border: 1px solid rgba(209,90,124,0.05); }
+.product-card:hover { transform: translateY(-8px); box-shadow: 0 20px 30px rgba(209,90,124,0.1); }
+
+.form-input { width: 100%; padding: 12px 15px; border-radius: 15px; border: 1px solid #f0f0f0; background: #fff; outline: none; transition: 0.3s; font-size: 0.9rem; }
+.form-input:focus { border-color: var(--primary); box-shadow: 0 0 10px rgba(209,90,124,0.05); }
+
+.btn-whatsapp { background: linear-gradient(135deg, #25D366, #128C7E); transition: 0.3s; }
+.btn-whatsapp:active { transform: scale(0.95); }
+
+.animate-slide-up { animation: slideUp 0.4s ease-out; }
+@keyframes slideUp { from { transform: translateY(30px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+
+.custom-scrollbar::-webkit-scrollbar { width: 4px; }
+.custom-scrollbar::-webkit-scrollbar-thumb { background: #d15a7c; border-radius: 10px; }

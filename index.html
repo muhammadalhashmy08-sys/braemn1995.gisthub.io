@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BRAEMN</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-[#fceef0] min-h-screen">
+
+    <header class="p-6 flex justify-between items-center bg-white/50 backdrop-blur-md sticky top-0 z-40 shadow-sm">
+        <h1 class="text-2xl font-bold text-[#d15a7c]">BRAEMN 🌸</h1>
+        <button onclick="openAdmin()" class="opacity-10 hover:opacity-100 text-[10px] bg-gray-400 text-white px-2 py-1 rounded">Admin</button>
+    </header>
+
+    <main id="products-grid" class="p-6 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        </main>
+
+    <button onclick="toggleCart()" class="fixed bottom-6 right-6 bg-[#d15a7c] text-white p-4 rounded-full shadow-2xl z-50 hover:scale-110 transition-all flex items-center gap-3">
+        <span id="cart-count" class="bg-white text-[#d15a7c] rounded-full w-6 h-6 flex items-center justify-center text-xs font-bold">0</span>
+        <span class="font-semibold text-sm">سلة المشتريات</span>
+    </button>
+
+    <div id="cart-modal" class="fixed inset-0 bg-black/40 backdrop-blur-sm z-[60] hidden flex justify-center items-center p-4">
+        <div class="bg-white w-full max-w-md rounded-[35px] p-8 shadow-2xl relative animate-slide-up">
+            <button onclick="toggleCart()" class="absolute top-6 left-6 text-gray-400 text-2xl">✕</button>
+            <h3 class="font-bold border-b pb-4 mb-4 text-center text-xl">تفاصيل طلبك 🛍️</h3>
+            <div id="cart-items" class="mb-4 max-h-48 overflow-y-auto custom-scrollbar px-2"></div>
+            <div class="border-t pt-4 font-bold flex justify-between mb-6 text-lg">
+                <span>الإجمالي:</span>
+                <span id="total-price" class="text-[#d15a7c]">0 د.ع</span>
+            </div>
+            <div class="space-y-3">
+                <input type="text" id="cust-name" placeholder="الاسم الكامل" class="form-input">
+                <input type="text" id="cust-phone" placeholder="رقم الهاتف" class="form-input">
+                <select id="cust-city" class="form-input">
+                <option value="بغداد">بغداد</option>
+                <option value="البصرة">البصرة</option>
+                <option value="أربيل">أربيل</option>
+                <option value="الموصل">الموصل</option>
+                <option value="النجف الأشرف">النجف الأشرف</option>
+                <option value="كربلاء المقدسة">كربلاء المقدسة</option>
+                <option value="السليمانية">السليمانية</option>
+                <option value="دهوك">دهوك</option>
+                <option value="ميسان">مسيان</option>
+                <option value="ذي قار">ذي قار</option>
+                <option value="كركوك">كركوك</option>
+                <option value="صلاح الدين">صلاح الدين</option>
+                <option value="الأنبار">الأنبار</option>
+                <option value="بابل">بابل</option>
+                <option value="واسط">واسط</option>
+                <option value="الديوانية">الديوانية</option>
+                <option value="السماوة">السماوة</option>
+                <option value="ديالى">ديالى</option>
+                <option value="حلبجة">حلبجة</option>
+                </select>
+                <input type="text" id="cust-address" placeholder="المنطقة / الحي" class="form-input">
+                <input type="text" id="cust-note" placeholder="نقطة دالة" class="form-input">
+            </div>
+            <button onclick="confirmOrder()" class="btn-whatsapp mt-6 w-full py-4 text-white font-bold rounded-2xl shadow-lg">تأكيد عبر واتساب ✅</button>
+        </div>
+    </div>
+
+    <div id="admin-modal" class="fixed inset-0 bg-black/80 backdrop-blur-md z-[70] hidden flex justify-center items-center p-4">
+        <div class="bg-white w-full max-w-xl rounded-[30px] p-8 relative max-h-[90vh] overflow-y-auto">
+            <button onclick="closeAdmin()" class="absolute top-6 left-6 text-2xl text-gray-400">✕</button>
+            <h3 class="text-center font-bold text-2xl mb-6 text-gray-800">إدارة المنتجات 🛠️</h3>
+            <div class="bg-pink-50 p-6 rounded-2xl mb-6">
+                <input type="text" id="p-name" placeholder="اسم المنتج" class="form-input mb-2">
+                <input type="number" id="p-price" placeholder="السعر بالدينار العراقي" class="form-input mb-2">
+                <textarea id="p-desc" placeholder="وصف قصير" class="form-input mb-2"></textarea>
+                <button onclick="saveProduct()" class="w-full bg-[#d15a7c] text-white py-3 rounded-xl font-bold hover:bg-[#b04663]">إضافة المنتج</button>
+            </div>
+            <div id="admin-list" class="space-y-3"></div>
+        </div>
+    </div>
+
+    <script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-firestore-compat.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
